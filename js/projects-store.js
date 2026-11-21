@@ -152,54 +152,6 @@ const DEFAULT_PROJECTS = [
     featured: true
   },
   {
-    id: 'smart-escape',
-    title: 'Smart Escape: Interactive Evacuation Simulator',
-    subtitle: 'Lowest-Cost Evacuation Route Simulator with Real-Time Hazard Pathfinding',
-    category: 'web',
-    categoryLabel: 'Web / Algorithms / Graph',
-    role: 'Solo Algorithm & Web Developer',
-    timeline: '2026',
-    heroImage: 'assets/project-web-1.jpg',
-    github: 'https://github.com/mtarek47/Smart-Escape',
-    liveDemo: 'https://mtarek47.github.io/Smart-Escape/',
-    techStack: ['JavaScript', 'HTML5 Canvas', 'Graph Algorithms', 'Dijkstra / A*', 'CSS3'],
-    architecture: 'Client-Side Graph-Theoretic Pathfinding Engine with Interactive Canvas Rendering',
-    problem: 'Emergency building evacuation simulations often require complex heavy software and fail to provide fast, interactive, real-time recalculation of safe routes when exits or hallways are blocked by sudden hazards (fire, smoke, debris).',
-    solution: 'Developed a standalone, zero-dependency browser application that models building floorplans as weighted node graphs, calculating the safest lowest-cost evacuation path instantly upon dynamic hazard placement.',
-    keyFeatures: [
-      'Real-time graph pathfinding recalculation upon dynamic hazard placement and exit blockages',
-      'Interactive floorplan canvas with node weight customization and hazard radius simulation',
-      'Bilingual user interface (English & Bengali) designed for maximum accessibility',
-      '100% offline-ready single-file architecture with zero external runtime dependencies'
-    ],
-    infrastructure: 'Hosted on GitHub Pages with instant client-side execution.',
-    featured: false
-  },
-  {
-    id: 'smart-buy-pos',
-    title: 'Smart Buy: Modern Web POS System',
-    subtitle: 'Production-Grade, Offline-First Point of Sale for Supershop, Retail & Pharmacy',
-    category: 'web enterprise backend',
-    categoryLabel: 'Enterprise / Docker / Node.js',
-    role: 'Full-Stack Software Engineer',
-    timeline: '2026',
-    heroImage: 'assets/project-enterprise-1.jpg',
-    github: 'https://github.com/mtarek47/ShopManagement',
-    liveDemo: '',
-    techStack: ['Node.js', 'PostgreSQL', 'Docker Compose', 'JavaScript', 'HTML5/CSS3', 'REST API'],
-    architecture: 'Containerized Client-Server Architecture with PostgreSQL Persistence & Web UI',
-    problem: 'Traditional retail POS software is bloated, platform-locked (Windows-only), difficult to install, and fails when local hardware changes or internet connectivity is intermittent.',
-    solution: 'Architected a lightweight, fully containerized web POS system orchestrated with Docker Compose. Runs seamlessly across macOS, Linux, and Windows with a single command, featuring barcode scanning, inventory tracking, invoice printing, and analytics.',
-    keyFeatures: [
-      'Single-command deployment with Docker Compose (zero local database config required)',
-      'High-speed barcode scanning, cart calculation, and thermal receipt generation',
-      'Real-time inventory decrementing with low-stock warning thresholds and supplier logging',
-      'Comprehensive sales reporting dashboards and daily transaction reconciliation'
-    ],
-    infrastructure: 'Multi-container Docker Compose setup binding Node.js backend and PostgreSQL database.',
-    featured: true
-  },
-  {
     id: 'ticket-booking-nismp',
     title: 'NISMP: Multi-Modal Transport Booking Platform',
     subtitle: 'National Integrated Smart Mobility Platform for Bus, Train, Launch & Flight',
@@ -222,30 +174,6 @@ const DEFAULT_PROJECTS = [
     ],
     infrastructure: 'Docker Compose local development orchestration with automated Prisma database migrations.',
     featured: true
-  },
-  {
-    id: 'tender-package-builder',
-    title: 'AI Tender Document Package Builder',
-    subtitle: 'AI-Powered Automated Procurement & Specification Verification System',
-    category: 'web enterprise',
-    categoryLabel: 'AI / Full-Stack / Web',
-    role: 'Full-Stack & AI Engineer',
-    timeline: '2026',
-    heroImage: 'assets/project-enterprise-2.jpg',
-    github: 'https://github.com/mtarek47/devfest-242-15-882',
-    liveDemo: 'https://mtarek47.github.io/devfest-242-15-882/',
-    techStack: ['JavaScript', 'HTML5', 'CSS3', 'AI Document Parsing', 'Procurement Specs', 'REST API'],
-    architecture: 'Client-Side Document Processing & AI Procurement Verification Pipeline',
-    problem: 'Preparing and vetting commercial tender packages manually requires cross-checking hundreds of compliance rules, technical specifications, and legal clauses, leading to costly procurement errors.',
-    solution: 'Built an AI-assisted tender document builder and validator for AI DevFest 2026 that parses tender documents, verifies compliance criteria, and generates structured procurement packages automatically.',
-    keyFeatures: [
-      'Automated parsing and categorization of complex procurement specifications',
-      'AI compliance checking against standard governmental and commercial guidelines',
-      'Dynamic package generator creating unified, printable submission packages',
-      'Interactive validation dashboard with error highlighting and clause suggestions'
-    ],
-    infrastructure: 'Lightweight modular architecture optimized for instant in-browser analysis.',
-    featured: false
   },
   {
     id: 'elearning-platform',
@@ -272,30 +200,6 @@ const DEFAULT_PROJECTS = [
     featured: true
   },
   {
-    id: 'project-management',
-    title: 'Project Management & Sprint System',
-    subtitle: 'Enterprise Team Collaboration Platform with Spring Boot & PostgreSQL',
-    category: 'backend enterprise web',
-    categoryLabel: 'Full-Stack / Spring Boot',
-    role: 'Full-Stack Software Engineer',
-    timeline: '2025',
-    heroImage: 'assets/project-enterprise-2.jpg',
-    github: 'https://github.com/mtarek47/Project-Management-System',
-    liveDemo: '',
-    techStack: ['Java', 'Spring Boot', 'PostgreSQL', 'HTML5/JS', 'Spring Data JPA', 'Docker'],
-    architecture: 'Decoupled Client-Server Architecture: Responsive Web Frontend + Spring Boot Backend + PostgreSQL',
-    problem: 'Distributed engineering teams need an intuitive workflow engine supporting task assignment, sprint cycles, roadmap Gantt/timeline visualization, and real-time status reporting.',
-    solution: 'Architected an enterprise task management system with a high-performance Spring Boot REST API backed by PostgreSQL. Designed clean relational schemas for hierarchical task trees and role authorization.',
-    keyFeatures: [
-      'Sprint planning and milestone tracking with automated velocity computation',
-      'Complex SQL queries for team performance metrics and reporting dashboards',
-      'Role-based assignment workflows for Admin, Project Manager, and Developer tiers',
-      'Centralized task submission, review, and milestone delivery pipeline'
-    ],
-    infrastructure: 'Dockerized Spring Boot application with containerized PostgreSQL and automated schema migrations.',
-    featured: true
-  },
-  {
     id: 'ecommerce-web',
     title: 'SHOP.CO Fashion E-Commerce Platform',
     subtitle: 'Feature-Rich Modern Online Shopping Platform for Fashion Retailers',
@@ -318,130 +222,10 @@ const DEFAULT_PROJECTS = [
     ],
     infrastructure: 'Node.js microservice architecture containerized with Docker and environment-driven configs.',
     featured: false
-  },
-  {
-    id: 'expensio',
-    title: 'Expensio: Tour & Expense Manager',
-    subtitle: 'DBMS Relational Expense Splitter & Dual-Approval Settlement Platform',
-    category: 'web backend',
-    categoryLabel: 'DBMS / Full-Stack / MySQL',
-    role: 'Database & Backend Developer',
-    timeline: '2025',
-    heroImage: 'assets/project-web-1.jpg',
-    github: 'https://github.com/asikafridi/expensio',
-    liveDemo: '',
-    techStack: ['Node.js', 'Express.js', 'MySQL 8.0', 'Triggers & Procedures', 'HTML5/CSS3', 'JavaScript'],
-    architecture: 'Relational Database Management System (RDBMS) with Stored Procedures, Views & REST API',
-    problem: 'Group tours and shared ventures often result in complex financial disputes, uneven bill splitting, and unverified payments that are difficult to track manually.',
-    solution: 'Designed an advanced relational database system with MySQL stored procedures, triggers, and views coupled with a Node/Express backend that calculates individual dues automatically and enforces a two-step payment approval workflow.',
-    keyFeatures: [
-      'Automated equal and weighted bill splitting algorithms across multi-member groups',
-      'Two-step payment verification and settlement workflow preventing unconfirmed transactions',
-      'Advanced MySQL database triggers, views, and integrity constraints ensuring zero data anomalies',
-      'Optional business module for tracking capital investment and profit-sharing dividends'
-    ],
-    infrastructure: 'Node.js runtime backed by optimized MySQL connection pooling and stored procedures.',
-    featured: false
-  },
-  {
-    id: 'news-portal',
-    title: 'News Article Portal & CMS Platform',
-    subtitle: 'Responsive News Website with REST API & Admin Content Management Panel',
-    category: 'web backend',
-    categoryLabel: 'Web / Vanilla JS / CMS',
-    role: 'Frontend & API Developer',
-    timeline: '2026',
-    heroImage: 'assets/project-web-1.jpg',
-    github: 'https://github.com/mtarek47/news-article-with-api',
-    liveDemo: '',
-    techStack: ['JavaScript', 'REST API', 'HTML5', 'CSS3', 'Admin CMS'],
-    architecture: 'Decoupled News Reader + Admin Management Console with Dynamic REST API Integration',
-    problem: 'Digital publishers require an ultra-fast, lightweight reader frontend paired with an intuitive admin dashboard to publish, categorize, and update news articles dynamically.',
-    solution: 'Built a lightweight, responsive news portal using vanilla JavaScript for zero-framework overhead and blistering page speeds, integrated with an authenticated admin panel for content operations.',
-    keyFeatures: [
-      'Real-time category filtering (Technology, Business, Sports, Politics)',
-      'Full CRUD admin dashboard for drafting, publishing, and archiving articles',
-      'High-performance DOM rendering with zero runtime framework dependencies',
-      'Responsive newspaper-inspired layout with responsive typography'
-    ],
-    infrastructure: 'Static frontend deployment with API-driven data binding.',
-    featured: false
-  },
-  {
-    id: 'belles-pantry',
-    title: "Belle's Pantry: Culinary Business Web",
-    subtitle: 'Modern 5-Page Commercial Brochure Platform with Interactive UI',
-    category: 'web',
-    categoryLabel: 'Web / React 18 / Vite',
-    role: 'Frontend Web Engineer',
-    timeline: '2025',
-    heroImage: 'assets/project2.jpg',
-    github: 'https://github.com/mtarek47',
-    liveDemo: '',
-    techStack: ['React 18', 'Vite', 'React Router', 'CSS3 Design System', 'Web3Forms'],
-    architecture: 'Single Page Application (SPA) with Client-Side Routing and Serverless Form Handlers',
-    problem: 'Artisan culinary and boutique food businesses need an elegant, fast-loading digital presence to showcase artisanal offerings, communicate culinary philosophy, and capture catering inquiries.',
-    solution: 'Developed a responsive, modern business website using React 18 and Vite featuring seamless client-side page transitions, accordion FAQ widgets, and serverless Web3Forms integration.',
-    keyFeatures: [
-      'Full 5-page commercial architecture (Home, About, Services/Offerings, FAQ, Contact)',
-      'Accessible native accordion interaction for customer inquiries and FAQs',
-      'Serverless email dispatch integration via Web3Forms API with client-side validation',
-      'Pure CSS layout with responsive typography and fluid image galleries'
-    ],
-    infrastructure: 'Vite build pipeline optimized for lightning-fast production bundle sizes.',
-    featured: false
-  },
-  {
-    id: 'routine-management',
-    title: 'DS Routine Management System',
-    subtitle: 'High-Performance Terminal Schedule Manager in C with Singly Linked Lists',
-    category: 'backend',
-    categoryLabel: 'Systems / C / Data Structures',
-    role: 'Systems Developer',
-    timeline: '2025',
-    heroImage: 'assets/project2.jpg',
-    github: 'https://github.com/mtarek47/DS-small-project-Routine-management-',
-    liveDemo: '',
-    techStack: ['C Language', 'Data Structures', 'Linked Lists', 'Algorithms', 'ANSI CLI'],
-    architecture: 'Dynamic Memory-Managed Singly Linked List Data Engine with Interactive ANSI CLI',
-    problem: 'Managing complex academic class routines in resource-constrained environments requires fast lookups, memory efficiency, and conflict-free schedule modifications without bulky dependencies.',
-    solution: 'Engineered a terminal-based schedule manager in C implementing customized singly linked list data structures for dynamic node insertion, deletion, updating, and chronological sorting with ANSI color interface.',
-    keyFeatures: [
-      'Dynamic memory allocation and pointer-driven linked list data management',
-      'Time-slot search, batch schedule updates, and conflict detection algorithms',
-      'Formatted terminal UI utilizing ANSI escape color codes for intuitive navigation',
-      'Zero external library dependencies with clean POSIX-compliant C code'
-    ],
-    infrastructure: 'Compiled with GCC using strict compiler warning flags (-Wall -Wextra).',
-    featured: false
-  },
-  {
-    id: 'portfolio-web',
-    title: 'Engineering Portfolio & Digital System',
-    subtitle: 'Technical Engineering Notebook Visual System & Telemetry Dashboard',
-    category: 'web',
-    categoryLabel: 'Web / Design System',
-    role: 'Lead Engineer & Architect',
-    timeline: '2026',
-    heroImage: 'assets/profile.png',
-    github: 'https://github.com/mtarek47/Portfolio-web',
-    liveDemo: 'https://tarekparvez.me',
-    techStack: ['JavaScript', 'HTML5', 'CSS3', 'Sketch Theme', 'GitHub Pages', 'Cloudflare'],
-    architecture: 'Custom Technical Notebook Theme with Pure CSS Design System & Client-Side Store',
-    problem: 'Generic portfolio templates fail to convey real software engineering depth, architecture principles, and DevOps automation workflows.',
-    solution: 'Handcrafted a bespoke engineering sketchbook theme featuring interactive pipeline telemetry, stack topology diagrams, client-side project stores, and full mobile optimization.',
-    keyFeatures: [
-      'Custom millimeter dot-grid notebook design system with hand-drawn sketch styling',
-      'Interactive visual computing stack schematic and DevOps lifecycle diagrams',
-      'Centralized localStorage-backed project management console with GitHub sync',
-      '100% responsive fluid mobile layout with zero framework bloat'
-    ],
-    infrastructure: 'GitHub Pages static hosting configured behind Cloudflare CDN with automated CI caching policies.',
-    featured: false
   }
 ];
 
-const STORAGE_KEY = 'tarek_portfolio_projects_data_v8';
+const STORAGE_KEY = 'tarek_portfolio_projects_data_v9';
 
 const ProjectsStore = {
   getProjects() {

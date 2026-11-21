@@ -17,15 +17,8 @@ function renderProjectsGrid() {
 
   container.innerHTML = projects.map(p => {
     const techStack = Array.isArray(p.techStack) ? p.techStack : [];
-    const tagsHtml = techStack.map(t => `<span class="tech-tag">${t}</span>`).join('');
-    
-    const keyFeatures = Array.isArray(p.keyFeatures) ? p.keyFeatures : [];
-    const highlightsHtml = keyFeatures.slice(0, 3).map(f => `
-      <li>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span>${f}</span>
-      </li>
-    `).join('');
+    // Display top 4 tags for clean compact presentation
+    const tagsHtml = techStack.slice(0, 4).map(t => `<span class="tech-tag">${t}</span>`).join('');
 
     const githubBtn = p.github ? `
       <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -35,31 +28,34 @@ function renderProjectsGrid() {
 
     const demoBtn = p.liveDemo ? `
       <a href="${p.liveDemo}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-        Demo
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align: -1px; margin-right: 3px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Live Demo
       </a>
     ` : '';
 
     return `
       <div class="project-card" data-category="${p.category || 'web'}">
-        <div class="project-img-wrapper">
-          <img src="${p.heroImage || 'assets/project-enterprise-1.jpg'}" alt="${p.title}" loading="lazy" onerror="this.src='assets/project-enterprise-1.jpg'">
-          <span class="project-category-badge">${p.categoryLabel || p.category || 'Project'}</span>
-        </div>
+        <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="project-img-wrapper" title="Explore ${p.title} Case Study">
+          <div class="project-img-frame">
+            <img src="${p.heroImage || 'assets/project-enterprise-1.jpg'}" alt="${p.title}" loading="lazy" onerror="this.src='assets/project-enterprise-1.jpg'">
+            <div class="project-img-overlay">
+              <span class="project-view-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Case Study
+              </span>
+            </div>
+          </div>
+        </a>
         <div class="project-body">
           <h3 class="project-title">${p.title}</h3>
-          <div class="project-arch-tag">Architecture: ${p.architecture || 'Modular Architecture'}</div>
+          <div class="project-arch-tag">${p.architecture || 'Modular Architecture'}</div>
           <p class="project-summary">${p.subtitle || p.problem || ''}</p>
-          <ul class="project-highlights">
-            ${highlightsHtml}
-          </ul>
           <div class="project-tags">
             ${tagsHtml}
           </div>
           <div class="project-footer-actions">
             <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="btn btn-secondary btn-sm">Case Study</a>
-            ${githubBtn}
             ${demoBtn}
+            ${githubBtn}
           </div>
         </div>
       </div>

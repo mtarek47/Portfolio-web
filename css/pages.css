@@ -799,81 +799,174 @@
   box-shadow: var(--shadow-floating);
 }
 
-/* Project image — grayscale-to-color on hover */
+/* Framed Inset Showcase Stage & Interactive Hover */
 .project-img-wrapper {
   position: relative;
-  height: 200px;
+  height: 205px;
+  padding: 12px 12px 0 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(240, 245, 255, 0.25) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  /* Recessed bezel around image */
-  box-shadow: inset 0 -4px 12px rgba(0,0,0,0.1);
+  text-decoration: none;
 }
 
-.project-img-wrapper img {
+.project-img-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.85) inset, 0 0 0 1px rgba(0, 0, 0, 0.06);
+  background: #f8fafc;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-img-frame {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.95) inset;
+}
+
+.project-img-frame img,
+.project-img-wrapper > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Grayscale treatment — color activates on hover */
+  object-position: top center;
+  border-radius: 12px 12px 0 0;
   filter: none;
-  transition: filter var(--duration-slow) ease, transform var(--duration-slow) ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-card:hover .project-img-wrapper img {
-  filter: grayscale(0) contrast(1);
+.project-card:hover .project-img-frame img,
+.project-card:hover .project-img-wrapper > img {
   transform: scale(1.04);
 }
 
-/* Category badge — removed for clean unobscured thumbnail presentation */
+/* Glass interactive preview badge on hover */
+.project-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.55) 100%);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.project-card:hover .project-img-overlay {
+  opacity: 1;
+}
+
+.project-view-pill {
+  padding: 0.45rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transform: translateY(8px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.project-card:hover .project-view-pill {
+  transform: translateY(0);
+}
+
+/* Category badge — removed for clean presentation */
 .project-category-badge {
   display: none !important;
 }
 
+/* Compact Project Body */
 .project-body {
-  padding: 1.5rem;
+  padding: 1.15rem 1.25rem;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .project-title {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 0.35rem;
+  line-height: 1.35;
   letter-spacing: -0.01em;
 }
 
-/* Architecture tag — technical label */
+/* Architecture tag — sleek compact single-line chip */
 .project-arch-tag {
   font-family: var(--font-mono);
   font-size: 0.65rem;
+  font-weight: 600;
   color: var(--accent-blue);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.75rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.65rem;
 }
 
 .project-summary {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 1rem;
-  flex: 1;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+/* Hide bulky highlights from summary cards for sleek compact height */
+.project-highlights {
+  display: none !important;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-tags .tech-tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
 }
 
 .project-footer-actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.project-footer-actions .btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
 }
 
 /* ==========================================================================
