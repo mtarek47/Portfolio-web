@@ -1,4 +1,4 @@
-# Tarek Parvez - Portfolio Website
+# M Tarek Rahman - Portfolio Website
 
 A modern, responsive portfolio website built with HTML, CSS, and JavaScript.
 
@@ -152,4 +152,4 @@ For questions or support, please reach out through the contact form on the websi
 
 ---
 
-**Built with ❤️ by Tarek Parvez**
+**Built with ❤️ by M Tarek Rahman**

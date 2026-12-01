@@ -1,7 +1,7 @@
 {
   "name": "tarekparvez.dev",
   "version": "1.0.0",
-  "description": "A modern, responsive portfolio website for Tarek Parvez - Full Stack Developer",
+  "description": "A modern, responsive portfolio website for M Tarek Rahman - Full Stack Developer",
   "main": "index.html",
   "scripts": {
     "start": "python -m http.server 8000",
@@ -19,7 +19,7 @@
     "css",
     "javascript"
   ],
-  "author": "Tarek Parvez",
+  "author": "M Tarek Rahman",
   "license": "MIT",
   "repository": {
     "type": "git",

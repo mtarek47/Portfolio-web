@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderCaseStudy(study, container) {
-  document.title = `${study.title} — Case Study | Tarek Parvez`;
+  document.title = `${study.title} — Case Study | M Tarek Rahman`;
 
   const techStack = Array.isArray(study.techStack) ? study.techStack : [];
   const tagsHtml = techStack.map(t => `<span class="tech-tag">${t}</span>`).join('');

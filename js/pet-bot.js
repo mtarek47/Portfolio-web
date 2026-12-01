@@ -1,7 +1,7 @@
 /**
  * BYTE — Interactive AI Companion & DevOps Mascot Bot
  * Inspired by jihadjp.com's interactive PetBuddy
- * Handcrafted for Tarek Parvez (M Tarek Rahman) Portfolio
+ * Handcrafted for M Tarek Rahman Portfolio
  * 
  * Features:
  * - 60 FPS Physics engine with Drag, Toss, Gravity & Boundary Bouncing
@@ -63,7 +63,7 @@
   }
   const sfx = new SoundFX();
 
-  // --- Comprehensive Knowledge Base for Tarek Parvez ---
+  // --- Comprehensive Knowledge Base for M Tarek Rahman ---
   const KNOWLEDGE_BASE = [
     {
       intents: ['activity', 'contribution', 'commit', 'graph', 'heatmap', 'calendar', 'active'],
@@ -75,7 +75,7 @@
     },
     {
       intents: ['who', 'about', 'intro', 'identity', 'tarek', 'k', 'parvez', 'developer', 'engineer', 'kemon'],
-      reply: "Hi there! I'm <strong>Byte</strong>, Tarek's personal DevOps companion. <strong>Tarek Parvez (M Tarek Rahman)</strong> is a DevOps & Software Engineer based in Dhaka, BD. He specializes in CI/CD automation, Docker, Linux, and Java Spring Boot architectures!",
+      reply: "Hi there! I'm <strong>Byte</strong>, Tarek's personal DevOps companion. <strong>M Tarek Rahman</strong> is a DevOps & Software Engineer based in Dhaka, BD. He specializes in CI/CD automation, Docker, Linux, and Java Spring Boot architectures!",
       mood: 'laugh',
       actions: [
         { label: '🧑‍💻 Read Full Bio', selector: '#about, .about-section, main' },
@@ -313,7 +313,7 @@
             <span class="byte-header-title">
               BYTE // AI COMPANION <span class="byte-status-indicator"></span>
             </span>
-            <span class="byte-header-sub">Ask me anything about Tarek Parvez</span>
+            <span class="byte-header-sub">Ask me anything about M Tarek Rahman</span>
           </div>
         </div>
         <button class="byte-close-btn" id="byte-close-btn" title="Close Chat">
@@ -327,7 +327,7 @@
       <div class="byte-chat-messages" id="byte-chat-messages">
         <div class="byte-msg bot">
           <div class="byte-msg-bubble">
-            👋 Hello! I am <strong>Byte</strong>, an interactive DevOps companion created for Tarek Parvez's portfolio.<br><br>
+            👋 Hello! I am <strong>Byte</strong>, an interactive DevOps companion created for M Tarek Rahman's portfolio.<br><br>
             What would you like to explore today?
             <div class="byte-action-group">
               <button class="byte-action-btn" data-query="Who is Tarek?">🧑‍💻 Who is Tarek?</button>
