@@ -67,52 +67,8 @@
       flex-shrink: 0;
     }
 
-    .resume-view-switch {
-      display: inline-flex;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 4px;
-      border-radius: 9999px;
-      gap: 4px;
-    }
-
-    .resume-view-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.4rem 0.9rem;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .resume-view-btn.is-active {
-      background: #ffffff;
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .resume-pdf-frame-wrap {
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      background: #f1f5f9;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    .resume-pdf-iframe {
-      width: 100%;
-      height: 1120px;
-      border: none;
-      display: block;
-      background: #ffffff;
-    }
-
     .resume-pages-stack {
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 1.5rem;
       align-items: center;
@@ -149,9 +105,6 @@
     @media (max-width: 768px) {
       .resume-viewer-shell {
         padding: 1rem;
-      }
-      .resume-pdf-iframe {
-        height: 620px;
       }
     }
   </style>
@@ -237,26 +190,17 @@
               </div>
               <div>
                 <div style="font-weight: 700; font-size: 0.95rem; color: var(--text);">M_Tarek_Rahman_Resume.pdf</div>
-                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">2 Pages &middot; Official Verified PDF Document</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">2 Pages &middot; Official Verified Resume</div>
               </div>
             </div>
 
-            <div class="resume-view-switch" role="tablist" aria-label="Resume view mode">
-              <button type="button" class="resume-view-btn is-active" data-mode="pdf">Interactive PDF</button>
-              <button type="button" class="resume-view-btn" data-mode="pages">Page View</button>
-            </div>
+            <a href="assets/M_Tarek_Rahman_Resume.pdf" download="M_Tarek_Rahman_Resume.pdf" class="btn btn-primary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF
+            </a>
           </div>
 
-          <!-- Native PDF Embed View -->
-          <div id="resume-pdf-container" class="resume-pdf-frame-wrap">
-            <iframe
-              class="resume-pdf-iframe"
-              src="assets/M_Tarek_Rahman_Resume.pdf#view=FitH"
-              title="M Tarek Rahman Official Resume PDF">
-            </iframe>
-          </div>
-
-          <!-- High-Resolution Page View (Ideal for Mobile & Quick Inspection) -->
+          <!-- High-Resolution Page View -->
           <div id="resume-pages-container" class="resume-pages-stack">
             <div class="resume-page-sheet">
               <img src="assets/resume-page-1.jpg" alt="M Tarek Rahman Resume — Page 1" loading="lazy">
@@ -342,34 +286,5 @@
   <!-- Scripts -->
   <script src="js/main.js?v=14.0"></script>
   <script src="js/pet-bot.js"></script>
-  <script>
-    (function () {
-      const pdfBox = document.getElementById('resume-pdf-container');
-      const pagesBox = document.getElementById('resume-pages-container');
-      const buttons = document.querySelectorAll('.resume-view-btn');
-
-      function setMode(mode) {
-        buttons.forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-mode') === mode);
-        });
-        if (mode === 'pages') {
-          pdfBox.style.display = 'none';
-          pagesBox.style.display = 'flex';
-        } else {
-          pagesBox.style.display = 'none';
-          pdfBox.style.display = 'block';
-        }
-      }
-
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
-      });
-
-      // Mobile browsers often struggle to scroll multi-page embedded PDFs; default to crisp Page View on narrow screens
-      if (window.innerWidth <= 768) {
-        setMode('pages');
-      }
-    })();
-  </script>
 </body>
 </html>
