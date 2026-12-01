@@ -29,24 +29,129 @@
   <link rel="stylesheet" href="css/layout.css?v=14.0">
   <link rel="stylesheet" href="css/pages.css?v=14.0">
   <link rel="stylesheet" href="css/supplement.css?v=14.0">
+  <link rel="stylesheet" href="css/pet-bot.css">
 
   <style>
-    @media print {
-      .notebook-nav, .notebook-footer, .resume-actions, .mobile-drawer {
-        display: none !important;
+    .resume-viewer-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .resume-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .resume-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .resume-file-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .resume-view-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 4px;
+      border-radius: 9999px;
+      gap: 4px;
+    }
+
+    .resume-view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .resume-view-btn.is-active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .resume-pdf-frame-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #f1f5f9;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .resume-pdf-iframe {
+      width: 100%;
+      height: 1120px;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    .resume-pages-stack {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .resume-page-sheet {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .resume-page-sheet img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .resume-page-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      background: rgba(248, 250, 252, 0.9);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .resume-viewer-shell {
+        padding: 1rem;
       }
-      body {
-        background: #FFF !important;
-        color: #000 !important;
-      }
-      .resume-paper {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-      a {
-        text-decoration: none !important;
-        color: #000 !important;
+      .resume-pdf-iframe {
+        height: 620px;
       }
     }
   </style>
@@ -71,10 +176,10 @@
         </ul>
 
         <div class="nav-cta-group">
-          <button onclick="window.print()" class="btn btn-primary btn-sm">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-            Print / Save PDF
-          </button>
+          <a href="assets/M_Tarek_Rahman_Resume.pdf" download="M_Tarek_Rahman_Resume.pdf" class="btn btn-primary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF
+          </a>
           <button class="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span></span>
             <span></span>
@@ -100,210 +205,73 @@
   <main>
     <section style="padding: 3rem 0 5rem 0;">
       <div class="container">
-        <!-- Floating Actions Toolbar -->
-        <div class="resume-actions" style="display: flex; align-items: center; justify-content: space-between; max-width: 860px; margin: 0 auto 2rem auto; flex-wrap: wrap; gap: 1rem;">
+        <!-- Floating Actions Header -->
+        <div class="resume-actions" style="display: flex; align-items: center; justify-content: space-between; max-width: 920px; margin: 0 auto 1.75rem auto; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <h1 style="font-size: 2rem; margin: 0.25rem 0 0 0;">Technical Engineering Resume</h1>
+            <h1 style="font-size: clamp(1.65rem, 4vw, 2.15rem); margin: 0;">Curriculum Vitae &amp; Resume</h1>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin: 0.35rem 0 0 0;">
+              Official PDF Resume of M Tarek Rahman — DevOps, Software &amp; Full-Stack Engineer.
+            </p>
           </div>
-          <div style="display: flex; gap: 0.75rem;">
-            <button onclick="window.print()" class="btn btn-primary">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-              Print / Save PDF
-            </button>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <a href="assets/M_Tarek_Rahman_Resume.pdf" download="M_Tarek_Rahman_Resume.pdf" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Resume (PDF)
+            </a>
+            <a href="assets/M_Tarek_Rahman_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              Open Fullscreen
+            </a>
             <a href="contact.html" class="btn btn-secondary">
               Contact Me
             </a>
           </div>
         </div>
 
-        <!-- Resume Paper Card -->
-        <div class="sketch-card resume-paper" style="max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem; background: #FFFFFF;">
-          <span class="paper-tape left">CURRICULUM VITAE</span>
-
-          <!-- Header -->
-          <div style="border-bottom: 2.5px solid var(--border-ink); padding-bottom: 1.5rem; margin-bottom: 2rem;">
-            <div class="resume-header-flex" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+        <!-- Embedded Official Resume Viewer -->
+        <div class="sketch-card resume-viewer-shell">
+          <div class="resume-toolbar">
+            <div class="resume-file-meta">
+              <div class="resume-file-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
               <div>
-                <h1 style="font-size: clamp(1.8rem, 5.5vw, 2.6rem); margin-bottom: 0.2rem;">M Tarek Rahman</h1>
-                <p style="font-family: var(--font-mono); font-size: 1rem; color: var(--accent-blue); font-weight: 700; margin-bottom: 0.5rem;">
-                  DevOps Engineer // Software Engineer // Full-Stack Developer
-                </p>
-                <p style="font-size: 0.95rem; color: var(--text-muted); max-width: 600px; margin: 0;">
-                  Software engineer with 2.5+ years of hands-on experience in Java Spring Boot backend development, containerized Docker & CI/CD automation pipelines, native Android (Kotlin/Jetpack Compose), and full-stack MERN applications.
-                </p>
+                <div style="font-weight: 700; font-size: 0.95rem; color: var(--text);">M_Tarek_Rahman_Resume.pdf</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">2 Pages &middot; Official Verified PDF Document</div>
               </div>
-              <div class="resume-contact-info" style="font-family: var(--font-mono); font-size: 0.825rem; text-align: right; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.25rem;">
-                <div>Savar, Dhaka, Bangladesh</div>
-                <div><a href="mailto:tarekparvez47@gmail.com" style="color: var(--accent-coral); font-weight: 600;">tarekparvez47@gmail.com</a></div>
-                <div>+880 1792-135917</div>
-                <div><a href="https://github.com/mtarek47" target="_blank" style="color: var(--text-ink); text-decoration: underline;">github.com/mtarek47</a></div>
-                <div><a href="https://tarekparvez.me" target="_blank" style="color: var(--text-ink); text-decoration: underline;">tarekparvez.me</a></div>
-              </div>
+            </div>
+
+            <div class="resume-view-switch" role="tablist" aria-label="Resume view mode">
+              <button type="button" class="resume-view-btn is-active" data-mode="pdf">Interactive PDF</button>
+              <button type="button" class="resume-view-btn" data-mode="pages">Page View</button>
             </div>
           </div>
 
-          <!-- Technical Skills Section -->
-          <div style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px dashed var(--grid-line); padding-bottom: 0.35rem; margin-bottom: 1rem;">
-              Technical Skills
-            </h2>
-            <div class="resume-skills-grid" style="display: grid; grid-template-columns: 180px 1fr; gap: 0.75rem 1.5rem; font-size: 0.9rem;">
-              <strong style="font-family: var(--font-mono); color: var(--accent-coral);">DevOps & Infra:</strong>
-              <div>Docker, Linux Administration, Git / GitHub, CI/CD Automation Pipelines, Bash Scripting</div>
-
-              <strong style="font-family: var(--font-mono); color: var(--accent-blue);">Backend & APIs:</strong>
-              <div>Java, Spring Boot, Spring Security (JWT, RBAC), Node.js, Express.js, RESTful Architecture</div>
-
-              <strong style="font-family: var(--font-mono);">Databases:</strong>
-              <div>PostgreSQL, MySQL, MongoDB, SQLite, JPA / Hibernate, Relational Schema Modeling</div>
-
-              <strong style="font-family: var(--font-mono); color: var(--accent-green);">Mobile Development:</strong>
-              <div>Kotlin, Android SDK, Jetpack Compose, Flutter, Dart, Firebase Cloud Messaging</div>
-
-              <strong style="font-family: var(--font-mono);">Frontend Web:</strong>
-              <div>React.js, JavaScript (ES6+), HTML5, CSS3/Flexbox/Grid, Responsive Design</div>
-            </div>
+          <!-- Native PDF Embed View -->
+          <div id="resume-pdf-container" class="resume-pdf-frame-wrap">
+            <iframe
+              class="resume-pdf-iframe"
+              src="assets/M_Tarek_Rahman_Resume.pdf#view=FitH"
+              title="M Tarek Rahman Official Resume PDF">
+            </iframe>
           </div>
 
-          <!-- Professional Experience -->
-          <div style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px dashed var(--grid-line); padding-bottom: 0.35rem; margin-bottom: 1.25rem;">
-              Engineering Experience
-            </h2>
-
-            <!-- Role 1 -->
-            <div style="margin-bottom: 1.5rem;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.25rem;">
-                <h3 style="font-size: 1.15rem;">DevOps & Infrastructure Automation</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent-coral);">2025 – Present</span>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--accent-blue); margin-bottom: 0.5rem;">
-                Containerization & CI/CD Pipelines
-              </div>
-              <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-                <li>Created multi-stage Docker build configurations producing lightweight, secure runtime containers for Java and Node.js microservices.</li>
-                <li>Designed GitHub Actions workflows for automated testing, lint validation, and automated deployment handoffs.</li>
-                <li>Managed Linux environments ensuring correct process isolation, permission boundaries, and background daemon execution.</li>
-              </ul>
-            </div>
-
-            <!-- Role 2 -->
-            <div style="margin-bottom: 1.5rem;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.25rem;">
-                <h3 style="font-size: 1.15rem;">Java Backend Development</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent-coral);">2025 (1 Year)</span>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--accent-blue); margin-bottom: 0.5rem;">
-                Spring Boot Microservices & Database Engineering
-              </div>
-              <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-                <li>Engineered scalable REST APIs with Spring Boot, JPA/Hibernate, and MySQL/PostgreSQL relational databases.</li>
-                <li>Implemented stateless authentication using JSON Web Tokens (JWT) and Role-Based Access Control (RBAC).</li>
-                <li>Designed clean layered architecture ensuring strict decoupling between Controllers, Services, and Repositories.</li>
-              </ul>
-            </div>
-
-            <!-- Role 3 -->
-            <div style="margin-bottom: 1.5rem;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.25rem;">
-                <h3 style="font-size: 1.15rem;">Mobile Application Engineering</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent-coral);">2025 – Present (1 Year)</span>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--accent-blue); margin-bottom: 0.5rem;">
-                Native Android (Kotlin/Jetpack Compose) & Flutter Cross-Platform
-              </div>
-              <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-                <li>Developed native Android applications with Kotlin, applying modern MVVM architecture, reactive state management, and asynchronous Coroutines.</li>
-                <li>Built cross-platform Flutter apps integrated with Firebase Cloud Messaging, Cloud Firestore, and SQLite local storage.</li>
-              </ul>
-            </div>
-
-            <!-- Role 4 -->
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.25rem;">
-                <h3 style="font-size: 1.15rem;">Full-Stack Web Development</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent-coral);">2024 – Present (2 Years)</span>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--accent-blue); margin-bottom: 0.5rem;">
-                MERN Stack Applications & REST Services
-              </div>
-              <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-                <li>Constructed full-stack applications with React.js on the frontend and Node.js/Express.js on the backend.</li>
-                <li>Engineered MongoDB database schemas with Mongoose ODM and structured REST endpoints with custom middleware.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Featured Key Projects -->
-          <div style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px dashed var(--grid-line); padding-bottom: 0.35rem; margin-bottom: 1rem;">
-              Key Engineering Projects
-            </h2>
-
-            <div style="margin-bottom: 1rem;">
-              <strong style="font-size: 1rem;">Enterprise E-Learning Platform (Java / Spring Boot)</strong>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);"> | Spring Boot, MySQL, REST API, JWT RBAC</span>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
-                Role-separated learning system with automated quiz evaluation pipelines and transactional course enrollments.
-              </p>
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-              <strong style="font-size: 1rem;">NEOREK POS Solutions (Full-Stack / Hardware)</strong>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);"> | TypeScript, React/Next.js, Node.js, ESC/POS &amp; TSPL</span>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
-                High-speed cloud POS platform with offline-first database sync, barcode/scale hardware integration, and thermal receipt printing.
-              </p>
-            </div>
-
-            <div style="margin-bottom: 1rem;">
-              <strong style="font-size: 1rem;">Modern E-Commerce Web Platform (Full-Stack MERN)</strong>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);"> | React.js, Node.js, Express.js, MongoDB</span>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
-                Full-featured online shopping platform with dynamic multi-attribute product catalog and synchronized cart state management.
-              </p>
-            </div>
-
-            <div>
-              <strong style="font-size: 1rem;">Blood Connect Emergency Dispatch (Mobile / Backend)</strong>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);"> | Android SDK, Express.js, MySQL, Firebase FCM</span>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
-                Real-time emergency donor dispatch application utilizing spatial proximity queries and instant push alerts.
-              </p>
-            </div>
-          </div>
-
-          <!-- Education -->
-          <div style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px dashed var(--grid-line); padding-bottom: 0.35rem; margin-bottom: 0.75rem;">
-              Education
-            </h2>
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
-              <div>
-                <strong>Daffodil International University</strong> — Dhaka, Bangladesh
-                <div style="font-family: var(--font-mono); font-size: 0.825rem; color: var(--text-muted);">
-                  B.Sc. in Computer Science & Engineering (Undergraduate / Running)
-                </div>
+          <!-- High-Resolution Page View (Ideal for Mobile & Quick Inspection) -->
+          <div id="resume-pages-container" class="resume-pages-stack">
+            <div class="resume-page-sheet">
+              <img src="assets/resume-page-1.jpg" alt="M Tarek Rahman Resume — Page 1" loading="lazy">
+              <div class="resume-page-caption">
+                <span>Page 1 of 2</span>
+                <a href="assets/M_Tarek_Rahman_Resume.pdf" download="M_Tarek_Rahman_Resume.pdf" style="color: var(--accent-blue); font-weight: 700;">Download PDF &darr;</a>
               </div>
             </div>
-          </div>
-
-          <!-- Certifications & Credentials -->
-          <div>
-            <h2 style="font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1.5px dashed var(--grid-line); padding-bottom: 0.35rem; margin-bottom: 0.75rem;">
-              Licenses & Certifications
-            </h2>
-            <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7;">
-              <li style="margin-bottom: 0.55rem;">
-                <strong style="color: var(--text-ink);">Create High-Fidelity Designs and Prototypes in Figma</strong> — Google via Coursera (<a href="https://www.coursera.org/account/accomplishments/verify/BR8HVUM9SWUJ" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">Verify Credential <code>BR8HVUM9SWUJ</code></a>)
-              </li>
-              <li style="margin-bottom: 0.55rem;">
-                <strong style="color: var(--text-ink);">Flutter and Dart: Developing iOS, Android, and Mobile Apps</strong> — IBM via Coursera (<a href="https://www.coursera.org/account/accomplishments/verify/5AY2A0AOX056" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">Verify Credential <code>5AY2A0AOX056</code></a>)
-              </li>
-              <li>
-                <strong style="color: var(--text-ink);">Python</strong> — Kaggle Learn (<a href="https://www.kaggle.com/learn/certification/mtarekrahman/python" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">Verify Credential <code>mtarekrahman/python</code></a>)
-              </li>
-            </ul>
+            <div class="resume-page-sheet">
+              <img src="assets/resume-page-2.jpg" alt="M Tarek Rahman Resume — Page 2" loading="lazy">
+              <div class="resume-page-caption">
+                <span>Page 2 of 2</span>
+                <a href="assets/M_Tarek_Rahman_Resume.pdf" download="M_Tarek_Rahman_Resume.pdf" style="color: var(--accent-blue); font-weight: 700;">Download PDF &darr;</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -317,7 +285,7 @@
         <div class="footer-brand">
           <h3>M TAREK RAHMAN<span style="color: var(--accent-coral);">.</span></h3>
           <p>
-            M Tarek Rahman — DevOps Engineer & Software Engineer specializing in reliable backend services, CI/CD automation, and scalable cloud applications.
+            M Tarek Rahman — DevOps Engineer &amp; Software Engineer specializing in reliable backend services, CI/CD automation, and scalable cloud applications.
           </p>
         </div>
 
@@ -325,7 +293,7 @@
           <h4>Navigation</h4>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="skills.html">Skills & Stack Map</a></li>
+            <li><a href="skills.html">Skills &amp; Stack Map</a></li>
             <li><a href="projects.html">Projects Archive</a></li>
             <li><a href="experience.html">Experience Timeline</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -366,12 +334,42 @@
 
       <div class="footer-bottom">
         <div>&copy; 2026 M Tarek Rahman. Built with code, curiosity, and a lot of debugging.</div>
-        <div class="footer-note">Handcrafted & Engineered</div>
+        <div class="footer-note">Handcrafted &amp; Engineered</div>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
   <script src="js/main.js?v=14.0"></script>
+  <script src="js/pet-bot.js"></script>
+  <script>
+    (function () {
+      const pdfBox = document.getElementById('resume-pdf-container');
+      const pagesBox = document.getElementById('resume-pages-container');
+      const buttons = document.querySelectorAll('.resume-view-btn');
+
+      function setMode(mode) {
+        buttons.forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-mode') === mode);
+        });
+        if (mode === 'pages') {
+          pdfBox.style.display = 'none';
+          pagesBox.style.display = 'flex';
+        } else {
+          pagesBox.style.display = 'none';
+          pdfBox.style.display = 'block';
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
+      });
+
+      // Mobile browsers often struggle to scroll multi-page embedded PDFs; default to crisp Page View on narrow screens
+      if (window.innerWidth <= 768) {
+        setMode('pages');
+      }
+    })();
+  </script>
 </body>
 </html>

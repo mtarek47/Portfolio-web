@@ -105,7 +105,8 @@
       reply: "Looking to hire or review Tarek's engineering track record? You can inspect his comprehensive credentials or download his official resume.",
       mood: 'happy',
       actions: [
-        { label: '📄 Open Resume Page', link: 'resume.html' },
+        { label: '📄 View Resume', link: 'resume.html' },
+        { label: '⬇️ Download PDF', link: 'assets/M_Tarek_Rahman_Resume.pdf', external: true },
         { label: '💼 Work Experience', link: 'experience.html' }
       ]
     },
