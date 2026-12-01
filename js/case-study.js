@@ -44,6 +44,47 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderCaseStudy(study, container) {
   document.title = `${study.title} — Case Study | M Tarek Rahman`;
 
+  // Dynamically update SEO metadata & Schema.org for Googlebot
+  const canonicalUrl = study.id
+    ? `https://tarekparvez.me/project-detail.html?id=${encodeURIComponent(study.id)}`
+    : 'https://tarekparvez.me/project-detail.html';
+  const descText = `${study.title}: ${study.subtitle || ''} Engineered by M Tarek Rahman (Tarek Rahman / Tarek Parvez).`;
+
+  const setMeta = (selector, attr, val) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute(attr, val);
+  };
+  setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+  setMeta('meta[name="description"]', 'content', descText);
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[property="og:title"]', 'content', `${study.title} — M Tarek Rahman`);
+  setMeta('meta[property="og:description"]', 'content', descText);
+  if (study.heroImage) {
+    setMeta('meta[property="og:image"]', 'content', `https://tarekparvez.me/${study.heroImage}`);
+  }
+
+  let ld = document.getElementById('dynamic-project-ld');
+  if (!ld) {
+    ld = document.createElement('script');
+    ld.id = 'dynamic-project-ld';
+    ld.type = 'application/ld+json';
+    document.head.appendChild(ld);
+  }
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: study.title,
+    description: descText,
+    url: canonicalUrl,
+    applicationCategory: study.categoryLabel || 'SoftwareEngineeringApplication',
+    author: {
+      '@type': 'Person',
+      '@id': 'https://tarekparvez.me/#person',
+      name: 'M Tarek Rahman',
+      alternateName: ['Tarek Rahman', 'Tarek Parvez', 'Tarek']
+    }
+  });
+
   const techStack = Array.isArray(study.techStack) ? study.techStack : [];
   const tagsHtml = techStack.map(t => `<span class="tech-tag">${t}</span>`).join('');
   
